@@ -741,12 +741,13 @@ dialog::backdrop{background:rgba(10,26,18,.62)}
     return out.toString();
   }
 
-  /* CTA: dispara InitiateCheckout no pixel Mapas Mentais e vai ao checkout */
+  /* CTA: dispara AddToCart no pixel Mapas Mentais e vai ao checkout.
+     InitiateCheckout fica só no checkout KashPay (1x), sem duplicar aqui. */
   document.querySelectorAll("[data-checkout]").forEach(function(btn){
     btn.addEventListener("click", function(e){
       e.preventDefault();
       if (window.fbq) {
-        fbq('track', 'InitiateCheckout', {content_name:'Inglés en Mapas — 310 mapas con audio', value:17.00, currency:'USD', num_items:1});
+        fbq('track', 'AddToCart', {content_name:'Inglés en Mapas — 310 mapas con audio', content_type:'product', value:17.00, currency:'USD', num_items:1});
       }
       window.location.href = checkoutWithParams();
     });
